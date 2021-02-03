@@ -95,7 +95,7 @@ You can easily see that the genomes `GCF_003414235`, `GCF_003414515`, `GCF_00341
 
 # Next steps (You are a wizard Harry)
 
-![Wizard](https://media1.tenor.com/images/e4f8f6d4a81a369aba3cfcbfb485897d/tenor.gif?itemid=3829442)
+![Wizard](https://media1.tenor.com/images/3c6e6e65f0ba8c44e99b691d29727500/tenor.gif)
 
 Hereafter, the **sky is the limit**. I can list a recommendation:
 
