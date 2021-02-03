@@ -1,5 +1,3 @@
-# The definitive guide to MLST analysis
-
 ## Preface
 
 Hello you little human... So you want to do an MLST analysis of your favorite bacteria? Through this fascinating journey, let me take you by doing an MLST analysis from start to finish using FastMLST. This document will see (almost) everything you need to know to use MLST in your next paper.
@@ -93,7 +91,7 @@ Iqtree2 has as output a file in nwk format that is easily visualized in [Figtree
 
 You can easily see that the genomes `GCF_003414235`, `GCF_003414515`, `GCF_003414465` and `GCF_003414445` (all from ST519) are the most similar to the three new representatives of the new ST.
 
-# Next steps (You are a wizard Harry)
+# Next steps (You are a wizard Harry!)
 
 ![Wizard](https://media1.tenor.com/images/3c6e6e65f0ba8c44e99b691d29727500/tenor.gif)
 
