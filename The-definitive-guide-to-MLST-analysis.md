@@ -1,12 +1,12 @@
 ## Preface
 
-Hello you little human... So you want to do an MLST analysis of your favorite bacteria? Through this fascinating journey, let me take you by doing an MLST analysis from start to finish using FastMLST. This document will see (almost) everything you need to know to use MLST in your next paper.
+Hello you little human... So you want to do an MLST analysis of your favorite bacteria? Let me take you through this fascinating journey, by doing an MLST analysis from start to finish using FastMLST. This document will cover (almost) everything you need to know to use MLST in your next paper.
 
-I will assume that you have a basic understanding of how MLST works.
+I will assume that you have basic knowledge of how MLST works.
 
 ## Introduction
 
-I know, I know... MLST is an old methodology lacking resolution and only takes a few genes to analyze the complete diversity of a species. How will I waste my millions of Illumina reads or my fabulous complete chromosome did with PacBio with that old methodology? Why use only a bunch of genes if I can use the core-genome and have much more resolution?
+I know, I know... MLST is an old methodology lacking resolution and only takes a few genes to analyze the complete diversity of a species. How will I waste my millions of Illumina reads or my fabulous complete chromosome done with PacBio with that old methodology? Why use only a bunch of genes if I can use the core-genome and have much more resolution?
 
 These are valid questions. Although if you work with classical pathogens with a long history of genomic analysis such as *Haemophilus influenzae*, *Streptococcus pneumoniae*, *Staphylococcus aureus*, etc... you will inevitably have to rely on MLST to have a context comparable with hundreds of previous reports of your favorite pathogen. Also, no one stops you from performing your fancy pangenome analysis or core-genome phylogenetic analysis of hundreds of genomes. MLST is a complementary analysis for all your other analyses.
 
@@ -28,7 +28,7 @@ To complete this guide, you will need to install the following programs and thei
 
 ### Genome acquisition
 
-Over the years, I have found that the simplest way to download a particular species' genomes quickly and easily is to use ncbi-genome-download. To download all the genomes of the species you are interested in from GenBank do the following::
+Over the years, I have found that the simplest way to download a particular species genomes quick and easy is to use ncbi-genome-download. To download all the genomes of the species you are interested in from GenBank do the following::
 
 ```bash
 ncbi-genome-download --genera "Haemophilus influenzae" --flat-output -o genomes -p 64 -r 64 -F fasta bacteria
@@ -56,8 +56,8 @@ fastmlst --scheme hinfluenzae -to mlst.csv -fo mlst.fasta --nove novel_mlst.fast
 
 As a result, you will have three files.
 
-- **mlst.csv**: This file contains the main output of the analysis consisting of the allelic profile of the genomes analyzed. The file can visualize it in Excel, R, Stata or any program that can visualize comma-separated files (CSV).
-- **mlst.fasta**: This is a magic file, it contains the concatenated alleles of the MLST profile for each genome, and you can use it to make MLST-based phylogenetic trees! Few programs quickly provide this output (Conflicts of interest: Yes. Let's continue!).
+- **mlst.csv**: This file contains the main output of the analysis consisting of the allelic profile of the genomes analyzed. The file can be visualized in Excel, R, Stata or any program that can visualize comma-separated files (CSV).
+- **mlst.fasta**: This is a magic file, it contains the concatenated alleles of the MLST profile for each genome, and you can use it to make MLST-based phylogenetic trees! Few programs provide this output (Conflicts of interest: Yes. Let's continue!).
 - **novel_mlst.fasta**: Contains the genes that are probably new alleles that you should report.
 
 Recap. We analyzed 751 genomes, the `mlst.csv` file contains 751 rows, but `mlst.fasta` has only 718 sequences! This sometimes happens when an allele could not be found in a genome. Why? Maybe the allele is split into two contigs because of misassembly, or maybe it has a deletion of the gene (something super rare), but you will have to find out in further analysis. For now, we will continue with the 718 genomes that did not fail to extract the sequence.
@@ -85,7 +85,7 @@ For illustration purposes only, we will take 3 assemblies `GCF_000636035`, `GCF_
 
 Evidently they are all from the same ST. But which ST does it look like?  
 
-Iqtree2 has as output a file in nwk format that is easily visualized in [Figtree](https://github.com/rambaut/figtree/releases) or [Microreact](https://microreact.org/). We searched for these genomes within the tree and discovered the following
+Iqtree2 output file in nwk format, is easily visualized in [Figtree](https://github.com/rambaut/figtree/releases) or [Microreact](https://microreact.org/). We searched for these genomes within the tree and discovered the following
 
 **Figure 1. Phylogenetic tree of the 7-gene MLST scheme of *H. influenzae***. A phylogenetic tree reconstructed using Iqtree2 using the seven genes of the *H. influenzae* MLST scheme is shown. The rapid bootstrap is shown at the nodes. The interactive tree is [online.](https://microreact.org/project/gh7zya1UHHvbiAQVMwARpX/419c502a)
 
